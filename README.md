@@ -111,6 +111,19 @@ roc, _ = roc_from_scores(harmless, harmful)
 print(checks_needed(T=200, max_loss=20, m=1, roc=roc))      # checks that keep the worst case at 20 steps or less
 ```
 
+### More use cases
+
+[`examples/use_cases.py`](https://github.com/r2barati/pacing-law/blob/main/examples/use_cases.py) answers six questions in one short script:
+
+1. How many reviews do I need, with and without a monitor?
+2. What does it cost if nobody notices a successful attack?
+3. Which of several monitors is worth having?
+4. How does the rule I use today do against the best attacker?
+5. What changes if one check also protects the steps after it?
+6. When should I make surprise visits if I have no monitor at all?
+
+[`examples/agent_loop.py`](https://github.com/r2barati/pacing-law/blob/main/examples/agent_loop.py) shows the agent loop in full.
+
 ### How much does it help?
 
 Worst-case expected loss in steps for the monitor above, with `T=200` and `m=1`. Lower is better.
