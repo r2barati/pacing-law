@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/logo.png" width="130" alt="The Pacing Law">
+
 # The Pacing Law
 
 ### Decide which steps of an AI agent to check when you can afford only a few checks and an attacker may wait you out
