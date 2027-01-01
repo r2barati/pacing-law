@@ -3,4 +3,4 @@ from .game import NO_DETECTOR, checks_needed, concave_roc, exact_game, f_of, g_o
 from .pacer import Pacer
 
 __all__ = ["NO_DETECTOR", "Pacer", "checks_needed", "concave_roc", "exact_game", "f_of", "g_of", "law", "roc_from_scores", "silent_game", "silent_law", "worst_case_loss"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pacing-law"
-version = "0.1.0"
+version = "0.1.1"
 description = "Decide which steps of an AI agent to check when you can afford only a few checks and an attacker may wait you out."
 dynamic = ["readme"]
 requires-python = ">=3.10"

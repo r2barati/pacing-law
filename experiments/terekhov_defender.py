@@ -21,8 +21,7 @@ Two versions, both computed from the CALIBRATION ROC only, as the law is:
                   parameter k in [c, 1] chosen to minimise the worst stateless loss IN OUR GAME (loss n, buffer m, hard
                   budget) on the calibration ROC, worst over the same 14 strike rates the pipeline uses. k = c is FixedThreshold.
 Evaluation reuses exp_agent_runs (monitor, stateless, recorded, make_streams) and master_law.evaluate unchanged.
-scikit-learn is not installed here, so if it is missing a numpy shim of the five sklearn calls exp_agent_runs makes is
-installed first (StandardScaler, LogisticRegression(C=1) solved by Newton's method, roc_auc_score, a re-implementation of
+If scikit-learn is missing, a numpy shim of the five sklearn calls that exp_agent_runs makes is installed first (StandardScaler, LogisticRegression(C=1) solved by Newton's method, roc_auc_score, a re-implementation of
 train_test_split's stratified shuffle split). `validate` checks the shim against the committed agent_runs_*.json.
 Usage: terekhov_defender.py validate | run CASE SEED | summarize
 """

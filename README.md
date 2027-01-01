@@ -6,6 +6,7 @@
 
 ### Decide which steps of an AI agent to check when you can afford only a few checks and an attacker may wait you out
 
+[![PyPI](https://img.shields.io/pypi/v/pacing-law.svg)](https://pypi.org/project/pacing-law/)
 [![Tests](https://github.com/r2barati/pacing-law/actions/workflows/test.yml/badge.svg)](https://github.com/r2barati/pacing-law/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/r2barati/pacing-law/blob/main/LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://github.com/r2barati/pacing-law/blob/main/pyproject.toml)
@@ -16,6 +17,7 @@
   <a href="#key-findings">Key Findings</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#quick-start">Quick Start</a> ·
+  <a href="#on-real-monitors">Case Studies</a> ·
   <a href="#what-to-rely-on">What to Rely On</a> ·
   <a href="#replicate-the-paper">Replication</a> ·
   <a href="#citation">Citation</a>
@@ -46,7 +48,7 @@ An agent takes 200 actions. A cheap monitor scores each one, and a human can rev
 
 - **Code and data** of every experiment in the paper: [`experiments/`](https://github.com/r2barati/pacing-law/tree/main/experiments)
 - **Machine-checked proofs** in Lean 4: [`lean/`](https://github.com/r2barati/pacing-law/blob/main/lean/README.md)
-- **Guides**: [method](https://github.com/r2barati/pacing-law/blob/main/docs/METHOD.md) and [replication](https://github.com/r2barati/pacing-law/blob/main/docs/REPLICATION.md)
+- **Guides**: [method](https://github.com/r2barati/pacing-law/blob/main/docs/METHOD.md), [case studies](https://github.com/r2barati/pacing-law/blob/main/docs/CASE_STUDIES.md) and [replication](https://github.com/r2barati/pacing-law/blob/main/docs/REPLICATION.md)
 
 ---
 
@@ -66,7 +68,7 @@ An agent takes 200 actions. A cheap monitor scores each one, and a human can rev
 ## Installation
 
 ```bash
-pip install git+https://github.com/r2barati/pacing-law
+pip install pacing-law
 ```
 
 The only dependency is NumPy.
@@ -138,10 +140,25 @@ These are exact values from `worst_case_loss` for scores that follow the calibra
 
 ---
 
+## On Real Monitors
+
+We ran the package on four public monitors with 200 steps, 20 checks and one tolerated failure. The numbers are mean worst-case losses in steps on held-out data, against an attacker who adapts to the budget.
+
+| Case | `Pacer` | Even pace | Fixed threshold | Decaying schedule |
+|---|---:|---:|---:|---:|
+| Code review | **33** | 71 | 73 | 80 |
+| Prompt injection | **10** | 15 | 24 | 38 |
+| Tool calls of an agent | **78** | 135 | 135 | 126 |
+| Bash agent | **4** | 9 | 18 | 29 |
+
+If the attacker ignores the budget, `m=0` or a decaying schedule is usually better. The [case studies](https://github.com/r2barati/pacing-law/blob/main/docs/CASE_STUDIES.md) show both situations, compare ideas from related papers and explain how to use your own monitor.
+
+---
+
 ## What to Rely On
 
 - **The worst case is exact for the calibration scores only.** On real detectors the true loss was often several times the plain `value`. Calibrate on recent data.
-- **`confidence=0.9` allows for a small sample.** The value then holds with 90% probability and the policy checks more cautiously. It does not cover a new kind of attack that your monitor scores differently.
+- **`confidence=0.9` allows for a small sample.** The value then holds with 90% probability if scores are independent. In the case studies it held in 34 of 40 splits, against 7 of 40 without it. It does not cover a new kind of attack that your monitor scores differently.
 - **Use `m=0` if attackers surely do not react to your budget**, even if you can tolerate failures.
 - **The loss must shrink with the time left.** If every failure costs the same whenever it happens, `Pacer` is the wrong tool.
 - **The attacker must not see the score of the current action.** The guarantee does not cover that case.

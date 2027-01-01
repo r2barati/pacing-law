@@ -30,7 +30,7 @@ jobs:
       - run: pip install build twine
       - run: python -m build
       - run: twine check --strict dist/*
-      - run: pip install dist/*.whl && for f in examples/*.py; do python "$f" || exit 1; done
+      - run: pip install dist/*.whl pandas pyarrow && for f in examples/*.py; do python "$f" || exit 1; done
   tables:  # tables, figures and quoted numbers must follow from the archived results
     runs-on: ubuntu-latest
     steps:
