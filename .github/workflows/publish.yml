@@ -2,31 +2,47 @@ name: publish
 on:
   push:
     tags: ["v*"]
+    branches: [main]
+    paths: ["pyproject.toml"]
 permissions:
   contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      exists: ${{ steps.check.outputs.exists }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" pyproject.toml  # the tag names the version
-      - run: pip install build twine
-      - run: python -m build
-      - run: twine check --strict dist/*
-      - run: pip install "$(ls dist/*.whl)[dev]" && pytest -q
-      - uses: actions/upload-artifact@v4
+      - id: check
+        run: |
+          version=$(grep -m1 '^version = ' pyproject.toml | cut -d'"' -f2)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.ref_type }}" = "tag" ]; then grep -qx "version = \"${GITHUB_REF_NAME#v}\"" pyproject.toml; fi
+          if curl -sf "https://pypi.org/pypi/pacing-law/$version/json" > /dev/null; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.check.outputs.exists == 'false'
+        run: pip install build twine
+      - if: steps.check.outputs.exists == 'false'
+        run: python -m build
+      - if: steps.check.outputs.exists == 'false'
+        run: twine check --strict dist/*
+      - if: steps.check.outputs.exists == 'false'
+        run: pip install "$(ls dist/*.whl)[dev]" && pytest -q
+      - if: steps.check.outputs.exists == 'false'
+        uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist/
   pypi:
     needs: build
+    if: needs.build.outputs.exists == 'false'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
-      id-token: write  # PyPI trusts this workflow, so no token is stored
+      id-token: write
     steps:
       - uses: actions/download-artifact@v4
         with:
