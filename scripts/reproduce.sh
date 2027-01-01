@@ -34,6 +34,9 @@ if [ "$WHAT" = all ]; then
     for s in $(seq 5 24); do for n in $ALL; do echo "exp_fresh_splits.py run $n $s"; done; for n in $AGENTS; do echo "exp_fresh_splits.py safe $n $s"; done; done; } | run
 fi
 for t in summarize_detector.py summarize_agent.py summarize_live.py "exp_general_agents.py summarize" "terekhov_defender.py summarize" basharena_summarize.py \
-  "exp_fresh_splits.py summarize" "exp_policy_gap.py summarize" make_pacing_law_assets.py split_stats.py verify_consistency.py; do python3 $t > /dev/null && echo "done: $t"; done
+  "exp_fresh_splits.py summarize" "exp_policy_gap.py summarize" make_pacing_law_assets.py split_stats.py verify_consistency.py; do
+  python3 $t > /dev/null          # no && here: set -e must stop the script if a step fails
+  echo "done: $t"
+done
 printf 'make_extra_figures.py %s\n' game rates agents losses roc schedule live | run
 python3 compare.py

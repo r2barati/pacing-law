@@ -40,3 +40,4 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: bash scripts/reproduce.sh tables
+      - run: python experiments/verify_consistency.py  # the same policy must lose the same in every study
