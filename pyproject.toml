@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=24.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pacing-law"
+version = "0.1.0"
+description = "Decide which steps of an AI agent to check when you can afford only a few checks and an attacker may wait you out."
+dynamic = ["readme"]
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Reza Barati" }, { name = "Qinmin Vivian Hu" }, { name = "Sanam Imani Aghdam" }, { name = "Aria Gharib" }]
+keywords = ["AI control", "AI agents", "human review", "auditing", "inspection games", "monitoring", "minimax"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+# GitHub shows the images of README.md by relative path; PyPI needs the full address
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'src="(docs)/'
+replacement = 'src="https://raw.githubusercontent.com/r2barati/pacing-law/main/\1/'
+
+[project.urls]
+Homepage = "https://github.com/r2barati/pacing-law"
+Documentation = "https://github.com/r2barati/pacing-law/blob/main/docs/METHOD.md"
+Issues = "https://github.com/r2barati/pacing-law/issues"
+Changelog = "https://github.com/r2barati/pacing-law/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pacing_law"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/docs", "/README.md", "/LICENSE", "/CITATION.cff", "/CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

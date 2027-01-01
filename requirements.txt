@@ -1,0 +1,9 @@
+# Free and CPU only. Versions used for the reported numbers (Python 3.13).
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+pyarrow==27.0.0
+scikit-learn==1.10.0
+matplotlib==3.11.2
+# Only to ask the language models again (scripts/rerun_live_attackers.sh); needs a C++ compiler and cmake:
+# llama-cpp-python==0.3.38

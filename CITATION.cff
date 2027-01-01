@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you use this work, please cite the paper below.
+title: pacing-law
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/r2barati/pacing-law"
+authors:
+  - given-names: Reza
+    family-names: Barati
+  - given-names: Qinmin Vivian
+    family-names: Hu
+  - given-names: Sanam
+    family-names: Imani Aghdam
+  - given-names: Aria
+    family-names: Gharib
+preferred-citation:
+  type: article
+  title: "The Pacing Law: Budgeted AI Control Under Adaptive Attack Timing"
+  authors:
+    - given-names: Reza
+      family-names: Barati
+    - given-names: Qinmin Vivian
+      family-names: Hu
+    - given-names: Sanam
+      family-names: Imani Aghdam
+    - given-names: Aria
+      family-names: Gharib
+  year: 2026
